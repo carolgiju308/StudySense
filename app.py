@@ -1,10 +1,12 @@
 from flask import Flask, render_template, request, redirect, url_for, flash
 import sqlite3
 from pathlib import Path
+import os
+import secrets
 from datetime import date, datetime, timedelta
 
 app = Flask(__name__)
-app.secret_key = "studysense-local-dev-key"
+app.secret_key = os.environ.get("STUDYSENSE_SECRET_KEY") or secrets.token_hex(32)
 DB_PATH = Path(__file__).with_name("studysense.db")
 
 
@@ -159,4 +161,4 @@ def about():
 
 if __name__ == "__main__":
     init_db()
-    app.run(debug=True)
+    app.run(debug=False)
