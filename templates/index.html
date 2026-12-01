@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StudySense — Study Planner</title>
+  <style>
+    body{font-family:system-ui,sans-serif;max-width:1000px;margin:2rem auto;padding:0 1rem;background:#f5f7fb;color:#1d2939}
+    .card{background:white;padding:1.25rem;margin:1rem 0;border-radius:14px;box-shadow:0 2px 12px #10182812}
+    input,button{font:inherit;padding:.65rem;margin:.25rem 0}input{max-width:100%}
+    button{cursor:pointer;background:#244b83;color:white;border:0;border-radius:8px}
+    .error{color:#a12b2b}.success{color:#176b3a}.task{border-top:1px solid #ddd;padding:.8rem 0}
+    .High{color:#b42318}.Medium{color:#9a6700}.Low{color:#176b3a}
+  </style>
+</head>
+<body>
+  <h1>StudySense</h1>
+  <p>{{ today_label }} · Organise your work and choose what to tackle next.</p>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}<p class="{{ category }}">{{ message }}</p>{% endfor %}
+  {% endwith %}
+  <section class="card">
+    <h2>Overview</h2>
+    <p>Total: {{ total }} · Completed: {{ completed }} · Pending: {{ pending }} · Overdue: {{ overdue }}</p>
+    <p>Remaining estimated study time: {{ hours_left }} hours · Completion: {{ completion }}%</p>
+    {% if next_task %}<p><strong>Next suggested task:</strong> {{ next_task.title }} ({{ next_task.priority }} priority, score {{ next_task.score }})</p>{% else %}<p>No pending tasks. Nice work!</p>{% endif %}
+  </section>
+  <section class="card">
+    <h2>Add a study task</h2>
+    <form method="post" action="{{ url_for('add_task') }}">
+      <p><label>Subject<br><input name="subject" maxlength="80" required></label></p>
+      <p><label>Task title<br><input name="title" maxlength="160" required></label></p>
+      <p><label>Deadline<br><input type="date" name="deadline" required></label></p>
+      <p><label>Estimated hours (greater than 0, up to 24)<br><input type="number" name="hours" min="0.1" max="24" step="0.1" required></label></p>
+      <p><label>Importance (1–5)<br><input type="number" name="importance" min="1" max="5" step="1" required></label></p>
+      <button type="submit">Add task</button>
+    </form>
+  </section>
+  <section class="card">
+    <h2>Your tasks</h2>
+    {% if tasks %}
+      {% for task in tasks %}
+        <div class="task">
+          <h3>{{ task.title }} — {{ task.subject }}</h3>
+          <p>Deadline: {{ task.deadline }} · {{ task.hours }} hours · Importance: {{ task.importance }}/5</p>
+          <p class="{{ task.priority }}">Priority: {{ task.priority }} ({{ task.score }}/100) · {% if task.completed %}Completed{% else %}{{ task.days_left }} days until deadline{% endif %}</p>
+          <form method="post" action="{{ url_for('toggle_task', task_id=task.id) }}" style="display:inline"><button type="submit">{% if task.completed %}Mark pending{% else %}Mark complete{% endif %}</button></form>
+          <form method="post" action="{{ url_for('delete_task', task_id=task.id) }}" style="display:inline" onsubmit="return confirm('Delete this task?')"><button type="submit">Delete</button></form>
+        </div>
+      {% endfor %}
+    {% else %}<p>No tasks yet. Add one above.</p>{% endif %}
+  </section>
+  <p><a href="{{ url_for('about') }}">About StudySense</a></p>
+</body>
+</html>
