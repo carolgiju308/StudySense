@@ -1,12 +1,35 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>About StudySense</title></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How StudySense works</title>
+  <style>
+    :root{--purple:#7160d5;--ink:#25243b;--muted:#858398;--line:#efedf5}
+    *{box-sizing:border-box}body{margin:0;background:#f7f6fb;color:var(--ink);font-family:Inter,system-ui,sans-serif}
+    header{background:#fff;border-bottom:1px solid var(--line);padding:18px clamp(20px,6vw,80px);display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:750;font-size:18px}.mark{width:42px;height:42px;border-radius:13px;background:var(--purple);color:white;display:grid;place-items:center;font-size:22px}
+    a{color:var(--purple);text-decoration:none;font-weight:650;font-size:13px}
+    main{max-width:850px;margin:55px auto;padding:0 20px}.eyebrow{font-size:10px;letter-spacing:1.7px;color:#a09daf;font-weight:700}
+    h1{font-size:32px;letter-spacing:-1px;margin:10px 0}.lead{color:var(--muted);line-height:1.7}
+    .card{background:white;border:1px solid var(--line);border-radius:17px;padding:25px;margin:18px 0}
+    h2{font-size:17px;margin:0 0 10px}p,li{font-size:13px;line-height:1.75;color:#77758a}
+    code{background:#f2efff;padding:3px 6px;border-radius:5px;color:#5e50b3}
+    .formula{font-size:15px;color:#5e50b3;background:#f5f2ff;padding:16px;border-radius:11px;overflow-wrap:anywhere}
+    @media(max-width:600px){main{margin:30px auto}h1{font-size:27px}header{padding:14px 18px}}
+  </style>
+</head>
 <body>
-  <main>
-    <h1>About StudySense</h1>
-    <p>StudySense is a student study-planning project built with Flask and SQLite.</p>
-    <p>Its priority score is a transparent rule-based heuristic using urgency, importance and workload. It is not a trained machine-learning model.</p>
-    <p><a href="{{ url_for('index') }}">Return to dashboard</a></p>
-  </main>
+<header><a class="brand" href="{{ url_for('index') }}" style="color:inherit"><span class="mark">S</span>StudySense</a><a href="{{ url_for('index') }}">← Back to dashboard</a></header>
+<main>
+  <div class="eyebrow">A CLEARER WAY TO PLAN</div>
+  <h1>How StudySense works</h1>
+  <p class="lead">StudySense helps you organise study tasks, keep track of deadlines and decide what to focus on next.</p>
+  <section class="card"><h2>1. Add your study tasks</h2><p>Enter the subject, task or topic, deadline, estimated study hours and importance. Your tasks are saved locally in an SQLite database.</p></section>
+  <section class="card"><h2>2. Understand your priorities</h2><p>Each pending task receives a score based on three factors: urgency, importance and estimated workload.</p><div class="formula">Score = 0.40U + 0.35I + 0.25W</div><p>Each factor is scaled from 0 to 100. Scores of 70 or above are labelled High, scores from 40 to 69 are Medium, and lower scores are Low.</p></section>
+  <section class="card"><h2>3. Track your progress</h2><p>Mark tasks as complete when you finish them, or delete tasks you no longer need. The dashboard updates your task counts, completion percentage and remaining estimated study hours.</p></section>
+  <section class="card"><h2>About the recommendation</h2><p>The priority score is a transparent, rule-based heuristic. It is not a trained machine-learning model and does not guarantee the best study order. Use it as a planning aid and adjust your schedule based on your actual needs.</p></section>
+  <a href="{{ url_for('index') }}">← Return to your study overview</a>
+</main>
 </body>
 </html>
